@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://bxjb1341up77e"]
+
+[ext_resource type="Texture2D" uid="uid://lcbksyvcxpsg" path="res://assets/Pouch_045_TravellersPouch_BigWander(16x16).png" id="1_jv4a8"]
+[ext_resource type="Shader" uid="uid://cxxrdeaa8ucla" path="res://scripts/scroll.gdshader" id="1_pu2ek"]
+[ext_resource type="Texture2D" uid="uid://bcswfryam526y" path="res://assets/WC52C8.png" id="2_371vd"]
+[ext_resource type="FontFile" uid="uid://bw6ambhxtw7er" path="res://assets/fonts/Kenney Mini Square.ttf" id="2_erj3y"]
+[ext_resource type="Texture2D" uid="uid://b0pkyhharmepu" path="res://assets/pixil-frame-0.png" id="2_eyut2"]
+[ext_resource type="Script" uid="uid://bp3r6xt53f7yg" path="res://scripts/scrolling_score.gd" id="3_eyut2"]
+[ext_resource type="AudioStream" uid="uid://bnr87t171ki63" path="res://assets/sound/win.wav" id="7_371vd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kubq7"]
+shader = ExtResource("1_pu2ek")
+
+[node name="LevelScore" type="Control" unique_id=1302601763]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Pattern" type="TextureRect" parent="." unique_id=1159553385]
+material = SubResource("ShaderMaterial_kubq7")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -101.0
+offset_top = -84.0
+offset_right = 1215.0
+offset_bottom = 657.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_371vd")
+stretch_mode = 1
+
+[node name="Shadow" type="ColorRect" parent="." unique_id=290826016]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -161.0
+offset_top = -138.0
+offset_right = 1341.0
+offset_bottom = 722.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75686276)
+
+[node name="BaseBag" type="TextureRect" parent="." unique_id=2097056057]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 257.0
+offset_top = 146.0
+offset_right = 908.0
+offset_bottom = 797.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("1_jv4a8")
+
+[node name="ScoreText" type="Label" parent="." unique_id=1456468014]
+layout_mode = 0
+offset_left = 414.0
+offset_top = 515.0
+offset_right = 8115.0
+offset_bottom = 3146.0
+scale = Vector2(0.05, 0.05)
+theme_override_fonts/font = ExtResource("2_erj3y")
+theme_override_font_sizes/font_size = 800
+text = "Level:
+Time:
+Suspicion:"
+script = ExtResource("3_eyut2")
+
+[node name="TopBag" type="TextureRect" parent="." unique_id=2003606933]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 257.0
+offset_top = 146.0
+offset_right = 908.0
+offset_bottom = 797.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("2_eyut2")
+
+[node name="WinSFX" type="AudioStreamPlayer" parent="." unique_id=325924966]
+stream = ExtResource("7_371vd")
+autoplay = true

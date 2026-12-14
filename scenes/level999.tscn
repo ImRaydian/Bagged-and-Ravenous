@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://i4ttffakfj4c"]
+
+[ext_resource type="FontFile" uid="uid://bw6ambhxtw7er" path="res://assets/fonts/Kenney Mini Square.ttf" id="1_5giys"]
+[ext_resource type="Shader" uid="uid://cxxrdeaa8ucla" path="res://scripts/scroll.gdshader" id="1_y1rfi"]
+[ext_resource type="Texture2D" uid="uid://bcswfryam526y" path="res://assets/WC52C8.png" id="2_rjdb1"]
+[ext_resource type="Script" uid="uid://b6mxucac4qsqn" path="res://scripts/credits.gd" id="4_rjdb1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rd810"]
+shader = ExtResource("1_y1rfi")
+
+[node name="Level999" type="Control" unique_id=1072830759]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Pattern" type="TextureRect" parent="." unique_id=467919755]
+material = SubResource("ShaderMaterial_rd810")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_rjdb1")
+stretch_mode = 1
+
+[node name="Shadow" type="ColorRect" parent="." unique_id=1343113175]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75686276)
+
+[node name="Credits" type="Label" parent="." unique_id=799031637]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -462.5
+offset_top = 344.5
+offset_right = 462.5
+offset_bottom = 935.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_5giys")
+theme_override_font_sizes/font_size = 50
+text = "A game by Stan
+
+-- credits --
+Super market tileset by Carbonova
+Progress bar & font by Kenney
+Bag pixel art by bigwander
+----
+
+Thanks for playing!"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_rjdb1")

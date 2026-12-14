@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://b14eqnmiwbk5d"]
+
+[ext_resource type="Shader" uid="uid://cxxrdeaa8ucla" path="res://scripts/scroll.gdshader" id="1_ekxnf"]
+[ext_resource type="Script" uid="uid://cuhkfaolrgdcd" path="res://scripts/main_menu.gd" id="1_rtw2f"]
+[ext_resource type="Texture2D" uid="uid://bcswfryam526y" path="res://assets/WC52C8.png" id="2_bqqt6"]
+[ext_resource type="FontFile" uid="uid://bg3tungojhd74" path="res://assets/fonts/Kenney Blocks.ttf" id="3_bqqt6"]
+[ext_resource type="FontFile" uid="uid://bw6ambhxtw7er" path="res://assets/fonts/Kenney Mini Square.ttf" id="3_wu84c"]
+[ext_resource type="FontFile" uid="uid://h55ms3bavsgn" path="res://assets/fonts/Kenney Mini.ttf" id="5_8ln24"]
+[ext_resource type="Script" uid="uid://bq1mj23hb7es5" path="res://addons/konamicode/konamicode.gd" id="7_oa1go"]
+
+[sub_resource type="Theme" id="Theme_oa1go"]
+default_font = ExtResource("3_wu84c")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ikwyy"]
+shader = ExtResource("1_ekxnf")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ikwyy"]
+bg_color = Color(0.47809625, 0.4220366, 0.8377832, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 2
+shadow_offset = Vector2(2, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ekxnf"]
+bg_color = Color(0.08999761, 0.061951473, 0.21520025, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 2
+shadow_offset = Vector2(2, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqqt6"]
+bg_color = Color(0.28792712, 0.22589368, 0.57690126, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 2
+shadow_offset = Vector2(2, 3)
+
+[node name="MainMenu" type="Control" unique_id=1805055288]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_oa1go")
+script = ExtResource("1_rtw2f")
+
+[node name="Pattern" type="TextureRect" parent="." unique_id=1745823989]
+material = SubResource("ShaderMaterial_ikwyy")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bqqt6")
+stretch_mode = 1
+
+[node name="Shadow" type="ColorRect" parent="." unique_id=168017516]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75686276)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1948347535]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -145.5
+offset_top = -23.0
+offset_right = 145.5
+offset_bottom = 105.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="StartButton" type="Button" parent="VBoxContainer" unique_id=295823232]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 41
+theme_override_styles/normal = SubResource("StyleBoxFlat_ikwyy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ekxnf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bqqt6")
+text = "Start"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=2059066910]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 41
+theme_override_styles/normal = SubResource("StyleBoxFlat_ikwyy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ekxnf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bqqt6")
+text = "Quit
+"
+
+[node name="GameTitle" type="Label" parent="." unique_id=1077924698]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -331.5
+offset_top = -230.0
+offset_right = 331.5
+offset_bottom = -154.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_bqqt6")
+theme_override_font_sizes/font_size = 50
+text = "Bagged 
+and 
+Ravenous"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Splash" type="Label" parent="GameTitle" unique_id=1135660147]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 65.0
+offset_top = 119.00003
+offset_right = 248.0
+offset_bottom = 144.00003
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.3036873
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_fonts/font = ExtResource("5_8ln24")
+theme_override_font_sizes/font_size = 20
+text = "Mini Jame Gam #61!"
+
+[node name="KonamiCode" type="Node" parent="." unique_id=1730463497]
+script = ExtResource("7_oa1go")
+metadata/_custom_type_script = "uid://bq1mj23hb7es5"
+
+[node name="Label" type="Label" parent="." unique_id=1913417793]
+layout_mode = 0
+offset_left = 947.0
+offset_top = 603.0
+offset_right = 1133.0
+offset_bottom = 636.0
+theme_override_font_sizes/font_size = 25
+text = "E1.2.166"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="success" from="KonamiCode" to="." method="_on_konami_code_success"]

@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://d1unvwidyo0v1"]
+
+[ext_resource type="Shader" uid="uid://cxxrdeaa8ucla" path="res://scripts/scroll.gdshader" id="1_03so6"]
+[ext_resource type="Script" uid="uid://2t23q5s61opv" path="res://scripts/debug_menu.gd" id="1_wb117"]
+[ext_resource type="Texture2D" uid="uid://bcswfryam526y" path="res://assets/WC52C8.png" id="2_7bace"]
+[ext_resource type="Script" uid="uid://bq1mj23hb7es5" path="res://addons/konamicode/konamicode.gd" id="3_7bace"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wb117"]
+shader = ExtResource("1_03so6")
+
+[node name="DebugMenu" type="Control" unique_id=958122385]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wb117")
+
+[node name="Pattern" type="TextureRect" parent="." unique_id=954077699]
+material = SubResource("ShaderMaterial_wb117")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_7bace")
+stretch_mode = 1
+
+[node name="Shadow" type="ColorRect" parent="." unique_id=706894975]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75686276)
+
+[node name="Debug label" type="Label" parent="." unique_id=885227265]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -301.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 73.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 35
+text = "Debug mode on!"
+
+[node name="SuperCoolCodeHelp" type="Label" parent="." unique_id=1564733223]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -315.0
+offset_top = -102.5
+offset_right = 315.0
+offset_bottom = 102.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 35
+text = "List of all cheat codes so far:
+LID1, LID2, LID3, LID4, LID999
+
+Type in a code then hit `ENTER`"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LID1" type="Node" parent="." unique_id=1407315896]
+script = ExtResource("3_7bace")
+code_override_keyboard = Array[int]([76, 73, 68, 49, 4194309])
+metadata/_custom_type_script = "uid://bq1mj23hb7es5"
+
+[node name="LID2" type="Node" parent="." unique_id=2124762536]
+script = ExtResource("3_7bace")
+code_override_keyboard = Array[int]([76, 73, 68, 50, 4194309])
+metadata/_custom_type_script = "uid://bq1mj23hb7es5"
+
+[node name="LID3" type="Node" parent="." unique_id=1502166340]
+script = ExtResource("3_7bace")
+code_override_keyboard = Array[int]([76, 73, 68, 51, 4194309])
+metadata/_custom_type_script = "uid://bq1mj23hb7es5"
+
+[node name="LID4" type="Node" parent="." unique_id=1097116464]
+script = ExtResource("3_7bace")
+code_override_keyboard = Array[int]([76, 73, 68, 52, 4194309])
+metadata/_custom_type_script = "uid://bq1mj23hb7es5"
+
+[node name="LID999" type="Node" parent="." unique_id=348497878]
+script = ExtResource("3_7bace")
+code_override_keyboard = Array[int]([76, 73, 68, 57, 57, 57, 4194309])
+metadata/_custom_type_script = "uid://bq1mj23hb7es5"
+
+[connection signal="success" from="LID1" to="." method="_on_lid_1_success"]
+[connection signal="success" from="LID2" to="." method="_on_lid_2_success"]
+[connection signal="success" from="LID3" to="." method="_on_lid_3_success"]
+[connection signal="success" from="LID4" to="." method="_on_lid_4_success"]
+[connection signal="success" from="LID999" to="." method="_on_lid_999_success"]
